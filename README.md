@@ -64,3 +64,17 @@
    cd backend
    python manage.py test
    ```
+
+## Load Demo Data
+
+Populate realistic showcase data (users, an **E-Commerce App** project, 3 endpoints including a breaking-change alert, and 2 collaboration notes) with the idempotent `seed_data` command:
+
+```powershell
+cd backend
+python manage.py seed_data
+```
+
+**Demo Login Credentials:**
+
+- **Owner (`demo_backend`)**: `demo_backend` / `demo1234`
+- **Member (`demo_frontend`)**: `demo_frontend` / `demo1234`
