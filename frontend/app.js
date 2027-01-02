@@ -13,6 +13,7 @@
   const el = {
     authBanner: document.getElementById('authBanner'),
     authActionLink: document.getElementById('authActionLink'),
+    logoutForm: document.getElementById('logoutForm'),
     workspace: document.getElementById('workspace'),
     statTotal: document.getElementById('statTotal'),
     statBreaking: document.getElementById('statBreaking'),
@@ -121,11 +122,16 @@
     el.toggleProjectFormBtn.title = authenticated ? '' : 'Sign in required to create projects';
 
     if (authenticated) {
-      el.authActionLink.textContent = 'Sign Out';
-      el.authActionLink.href = '/api-auth/logout/?next=/';
+      el.authActionLink.hidden = true;
+      el.logoutForm.hidden = false;
     } else {
-      el.authActionLink.textContent = 'Sign In';
-      el.authActionLink.href = '/api-auth/login/?next=/';
+      el.authActionLink.hidden = false;
+      el.logoutForm.hidden = true;
+      state.projects = [];
+      state.endpoints = [];
+      state.notes = [];
+      renderProjects();
+      renderEndpoints();
     }
   }
 
@@ -568,6 +574,13 @@
   });
   el.notesModalBackdrop.addEventListener('click', (e) => {
     if (e.target === el.notesModalBackdrop) closeNotesModal();
+  });
+
+  // Re-validate session if restored from browser back/forward cache
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      loadAllData();
+    }
   });
 
   // Initialize

@@ -34,6 +34,10 @@
           <span class="btn-icon">+</span> New Endpoint
         </button>
         <a class="btn btn--ghost" id="authActionLink" href="/api-auth/login/?next=/">Sign In</a>
+        <form method="post" action="/api-auth/logout/" id="logoutForm" hidden>
+          {% csrf_token %}
+          <button class="btn btn--ghost" type="submit">Sign Out</button>
+        </form>
       </div>
     </header>
 

@@ -17,10 +17,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import TemplateView
+from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import ensure_csrf_cookie
 
 urlpatterns = [
-    path('', ensure_csrf_cookie(TemplateView.as_view(template_name='index.html')), name='dashboard'),
+    path('', never_cache(ensure_csrf_cookie(TemplateView.as_view(template_name='index.html'))), name='dashboard'),
     path('admin/', admin.site.urls),
     path('', include('endpoints.urls')),
     path('api-auth/', include('rest_framework.urls')),
